@@ -36,21 +36,17 @@
     <!-- ══ 3D PANEL ══ -->
     <section id="tab-3d" class="panel panel-3d active">
       <div class="panel-toolbar">
-        <button id="btn-reset-cam" class="btn btn-ghost btn-sm" title="Reset camera">⟳ Camera</button>
-        <button id="btn-toggle-uv" class="btn btn-ghost btn-sm" title="Hiện/ẩn UV">UV</button>
-        <button id="btn-dl-uv" class="btn btn-ghost btn-sm" title="Tải UV template">⬇ UV</button>
-        <label class="btn btn-ghost btn-sm" for="input-texture" title="Tải texture">📂 Texture</label>
-        <input type="file" id="input-texture" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        <button id="btn-reset-cam" class="btn btn-ghost btn-sm" title="Reset camera">⟳ Cam</button>
+        <button id="btn-wireframe" class="btn btn-ghost btn-sm" title="Bật/tắt wireframe">⬡ Wire</button>
       </div>
       <div id="canvas-3d-wrap">
         <canvas id="canvas-3d"></canvas>
-        <canvas id="canvas-uv-overlay" class="uv-overlay hidden"></canvas>
         <div id="loading-3d" class="loading-overlay">
           <div class="spinner"></div>
           <p>Đang tải mesh…</p>
         </div>
       </div>
-      <p class="hint-text">Kéo để xoay · Cuộn/chụm để zoom</p>
+      <p class="hint-text">Kéo để xoay · Cuộn / chụm để zoom</p>
     </section>
 
     <!-- ══ PAINT PANEL ══ -->
@@ -58,8 +54,8 @@
       <div class="paint-toolbar">
         <!-- Tool select -->
         <div class="tool-group">
-          <button id="tool-brush" class="tool-btn active" title="Cọ vẽ">🖌</button>
-          <button id="tool-eraser" class="tool-btn" title="Tẩy">◻</button>
+          <button id="tool-brush"  class="tool-btn active" title="Cọ vẽ">🖌</button>
+          <button id="tool-eraser" class="tool-btn"        title="Tẩy">◻</button>
         </div>
         <!-- Color -->
         <div class="tool-group">
@@ -68,13 +64,23 @@
         </div>
         <!-- Brush size -->
         <div class="tool-group tool-group-wide">
-          <label class="tool-label" for="brush-size">Size <span id="brush-size-val">12</span></label>
+          <label class="tool-label" for="brush-size">Size&nbsp;<span id="brush-size-val">12</span></label>
           <input type="range" id="brush-size" min="1" max="80" value="12" class="slider" />
         </div>
         <!-- Opacity -->
         <div class="tool-group tool-group-wide">
-          <label class="tool-label" for="brush-opacity">Opacity <span id="brush-opacity-val">100</span>%</label>
+          <label class="tool-label" for="brush-opacity">Opacity&nbsp;<span id="brush-opacity-val">100</span>%</label>
           <input type="range" id="brush-opacity" min="1" max="100" value="100" class="slider" />
+        </div>
+        <!-- Texture upload vào paint canvas -->
+        <div class="tool-group">
+          <label class="btn btn-ghost btn-sm" for="input-texture" title="Tải texture vào paint canvas">📂 Texture</label>
+          <input type="file" id="input-texture" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        </div>
+        <!-- UV overlay trên paint canvas -->
+        <div class="tool-group">
+          <button id="btn-toggle-uv" class="btn btn-ghost btn-sm" title="Hiện UV layout">UV</button>
+          <button id="btn-dl-uv"     class="btn btn-ghost btn-sm" title="Tải UV template">⬇UV</button>
         </div>
         <!-- Undo / Redo -->
         <div class="tool-group">
@@ -87,8 +93,12 @@
         </div>
       </div>
 
+      <!-- Paint canvas + UV overlay wrapper -->
       <div id="canvas-paint-wrap">
-        <canvas id="canvas-paint" width="512" height="512"></canvas>
+        <div class="canvas-stack">
+          <canvas id="canvas-paint"      width="512" height="512"></canvas>
+          <canvas id="canvas-uv-overlay" width="512" height="512" class="uv-overlay hidden"></canvas>
+        </div>
       </div>
       <p class="hint-text">Canvas 512 × 512 px · Vẽ trực tiếp trên UV texture</p>
     </section>
