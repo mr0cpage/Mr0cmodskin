@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   MR0C Skin Studio — style.css
+   MR0C Skin Studio — style.css  v2
    Dark theme · Mobile-first · Android-optimised
 ═══════════════════════════════════════════════ */
 
@@ -49,7 +49,6 @@ html, body {
   padding-inline: 16px;
   z-index: 100;
 }
-
 .logo { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
 .logo-accent { color: var(--accent); }
 
@@ -70,13 +69,13 @@ html, body {
   touch-action: manipulation;
 }
 .btn:active { opacity: 0.75; }
-
-.btn-primary  { background: var(--accent);  color: #fff; }
-.btn-secondary{ background: var(--surface2);color: var(--text); border: 1px solid var(--border); }
-.btn-ghost    { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
-.btn-ghost:hover { background: var(--surface2); color: var(--text); }
-.btn-danger   { background: var(--danger); color: #fff; }
-.btn-sm       { padding: 5px 10px; font-size: 12px; min-height: 32px; }
+.btn-primary   { background: var(--accent);  color: #fff; }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost     { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-ghost:hover,
+.btn-ghost.active-uv { background: var(--surface2); color: #00e5ff; border-color: #00e5ff; }
+.btn-danger    { background: var(--danger); color: #fff; }
+.btn-sm        { padding: 5px 10px; font-size: 12px; min-height: 32px; }
 
 /* ── Mesh banner ── */
 .mesh-banner {
@@ -94,8 +93,9 @@ html, body {
   padding: 8px 16px;
   z-index: 90;
 }
+.mesh-banner.hidden { display: none !important; }
 
-/* ── Tab bar (mobile) ── */
+/* ── Tab bar ── */
 .tab-bar {
   position: fixed;
   top: var(--hdr);
@@ -118,10 +118,11 @@ html, body {
   transition: color 0.15s, border-color 0.15s;
   touch-action: manipulation;
 }
-.tab-btn.active {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
+.tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+/* When banner is visible, tabs shift down */
+body.has-banner .tab-bar { top: calc(var(--hdr) + 42px); }
+body.has-banner .workspace { top: calc(var(--hdr) + 42px + var(--tab)); }
 
 /* ── Workspace ── */
 .workspace {
@@ -176,15 +177,6 @@ html, body {
   height: 100%;
   touch-action: none;
 }
-.uv-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.6;
-  mix-blend-mode: screen;
-}
 
 /* Loading overlay */
 .loading-overlay {
@@ -236,7 +228,7 @@ html, body {
   border-right: 1px solid var(--border);
 }
 .tool-group:last-child { border-right: none; }
-.tool-group-wide { flex-shrink: 0; min-width: 120px; }
+.tool-group-wide { min-width: 120px; }
 
 .tool-btn {
   width: 36px; height: 36px;
@@ -250,17 +242,9 @@ html, body {
   transition: background 0.15s, border-color 0.15s;
   touch-action: manipulation;
 }
-.tool-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
+.tool-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-.tool-label {
-  font-size: 11px;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
+.tool-label { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
 
 .color-swatch {
   width: 36px; height: 36px;
@@ -296,6 +280,36 @@ html, body {
   cursor: pointer;
 }
 
+/* ── Upload bar — always visible strip above canvas ── */
+.upload-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.btn-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  padding: 11px 18px;
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  letter-spacing: 0.01em;
+}
+.btn-upload:active { opacity: 0.75; }
+
 /* ── Paint canvas wrap ── */
 #canvas-paint-wrap {
   flex: 1;
@@ -307,14 +321,36 @@ html, body {
               0 0 / 20px 20px;
   padding: 12px;
 }
+
+/* Stack: paint canvas + UV overlay exactly on top */
+.canvas-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
 #canvas-paint {
   display: block;
   cursor: crosshair;
   touch-action: none;
-  box-shadow: 0 0 0 1px var(--border);
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 200px);
   image-rendering: pixelated;
+  /* Scale down to fit on mobile while keeping internal 512×512 */
+  width: min(512px, calc(100vw - 24px));
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* UV overlay sits exactly on top of paint canvas */
+.uv-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 /* ── Shared ── */
@@ -347,14 +383,11 @@ html, body {
 }
 @keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(8px); } }
 
-/* ── Desktop layout: side by side ── */
+/* ── Desktop: side by side ── */
 @media (min-width: 768px) {
   .tab-bar { display: none; }
-
-  .workspace {
-    top: var(--hdr);
-    display: flex;
-  }
+  .workspace { top: var(--hdr); display: flex; }
+  body.has-banner .workspace { top: calc(var(--hdr) + 42px); }
 
   .panel {
     position: static;
@@ -366,4 +399,8 @@ html, body {
   }
   .panel:last-child { border-right: none; }
   .panel-paint { flex: 0 0 560px; }
+
+  #canvas-paint {
+    width: min(512px, 536px);
+  }
 }
