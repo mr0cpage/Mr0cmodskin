@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MR0C Skin Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ───── HEADER ───── -->
+  <header class="app-header">
+    <span class="logo">MR0C <span class="logo-accent">Skin Studio</span></span>
+    <div class="header-actions">
+      <button id="btn-export" class="btn btn-primary" title="Xuất PNG 512×512">⬇ Xuất PNG</button>
+    </div>
+  </header>
+
+  <!-- ───── MESH LOAD ERROR BANNER ───── -->
+  <div id="mesh-banner" class="mesh-banner hidden">
+    <span>⚠ Không tải được mesh từ server. Tải lên mesh.json thủ công:</span>
+    <label class="btn btn-secondary btn-sm" for="input-mesh">Chọn mesh.json</label>
+    <input type="file" id="input-mesh" accept=".json" class="hidden" />
+  </div>
+
+  <!-- ───── MOBILE TABS ───── -->
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="tab-3d" role="tab">🧊 3D Preview</button>
+    <button class="tab-btn" data-tab="tab-paint" role="tab">🎨 Paint</button>
+  </nav>
+
+  <!-- ───── MAIN WORKSPACE ───── -->
+  <main class="workspace">
+
+    <!-- ══ 3D PANEL ══ -->
+    <section id="tab-3d" class="panel panel-3d active">
+      <div class="panel-toolbar">
+        <button id="btn-reset-cam" class="btn btn-ghost btn-sm" title="Reset camera">⟳ Camera</button>
+        <button id="btn-toggle-uv" class="btn btn-ghost btn-sm" title="Hiện/ẩn UV">UV</button>
+        <button id="btn-dl-uv" class="btn btn-ghost btn-sm" title="Tải UV template">⬇ UV</button>
+        <label class="btn btn-ghost btn-sm" for="input-texture" title="Tải texture">📂 Texture</label>
+        <input type="file" id="input-texture" accept="image/png,image/jpeg,image/webp" class="hidden" />
+      </div>
+      <div id="canvas-3d-wrap">
+        <canvas id="canvas-3d"></canvas>
+        <canvas id="canvas-uv-overlay" class="uv-overlay hidden"></canvas>
+        <div id="loading-3d" class="loading-overlay">
+          <div class="spinner"></div>
+          <p>Đang tải mesh…</p>
+        </div>
+      </div>
+      <p class="hint-text">Kéo để xoay · Cuộn/chụm để zoom</p>
+    </section>
+
+    <!-- ══ PAINT PANEL ══ -->
+    <section id="tab-paint" class="panel panel-paint">
+      <div class="paint-toolbar">
+        <!-- Tool select -->
+        <div class="tool-group">
+          <button id="tool-brush" class="tool-btn active" title="Cọ vẽ">🖌</button>
+          <button id="tool-eraser" class="tool-btn" title="Tẩy">◻</button>
+        </div>
+        <!-- Color -->
+        <div class="tool-group">
+          <label class="tool-label" for="color-picker">Màu</label>
+          <input type="color" id="color-picker" value="#ff3300" class="color-swatch" />
+        </div>
+        <!-- Brush size -->
+        <div class="tool-group tool-group-wide">
+          <label class="tool-label" for="brush-size">Size <span id="brush-size-val">12</span></label>
+          <input type="range" id="brush-size" min="1" max="80" value="12" class="slider" />
+        </div>
+        <!-- Opacity -->
+        <div class="tool-group tool-group-wide">
+          <label class="tool-label" for="brush-opacity">Opacity <span id="brush-opacity-val">100</span>%</label>
+          <input type="range" id="brush-opacity" min="1" max="100" value="100" class="slider" />
+        </div>
+        <!-- Undo / Redo -->
+        <div class="tool-group">
+          <button id="btn-undo" class="btn btn-ghost btn-sm" title="Hoàn tác (Ctrl+Z)">↩</button>
+          <button id="btn-redo" class="btn btn-ghost btn-sm" title="Làm lại (Ctrl+Y)">↪</button>
+        </div>
+        <!-- Clear -->
+        <div class="tool-group">
+          <button id="btn-clear" class="btn btn-danger btn-sm" title="Xoá toàn bộ">🗑</button>
+        </div>
+      </div>
+
+      <div id="canvas-paint-wrap">
+        <canvas id="canvas-paint" width="512" height="512"></canvas>
+      </div>
+      <p class="hint-text">Canvas 512 × 512 px · Vẽ trực tiếp trên UV texture</p>
+    </section>
+
+  </main>
+
+  <!-- ───── TOAST ───── -->
+  <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+  <!-- Three.js r134 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
