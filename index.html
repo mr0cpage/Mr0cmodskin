@@ -54,8 +54,10 @@
       <div class="paint-toolbar">
         <!-- Tool select -->
         <div class="tool-group">
-          <button id="tool-brush"  class="tool-btn active" title="Cọ vẽ">🖌</button>
-          <button id="tool-eraser" class="tool-btn"        title="Tẩy">◻</button>
+          <button id="tool-brush"  class="tool-btn active" title="Cọ mềm (B)">🖌</button>
+          <button id="tool-line"   class="tool-btn"        title="Vẽ nét thẳng (L)">╱</button>
+          <button id="tool-pixel"  class="tool-btn"        title="Pixel (P)">▪</button>
+          <button id="tool-eraser" class="tool-btn"        title="Tẩy (E)">◻</button>
         </div>
         <!-- Color -->
         <div class="tool-group">
@@ -66,6 +68,11 @@
         <div class="tool-group tool-group-wide">
           <label class="tool-label" for="brush-size">Size&nbsp;<span id="brush-size-val">12</span></label>
           <input type="range" id="brush-size" min="1" max="80" value="12" class="slider" />
+        </div>
+        <!-- Pixel size (chỉ hiện khi tool=pixel) -->
+        <div class="tool-group tool-group-wide" id="group-pixel-size" style="display:none">
+          <label class="tool-label" for="pixel-size">Pixel&nbsp;<span id="pixel-size-val">8</span>px</label>
+          <input type="range" id="pixel-size" min="1" max="32" value="8" class="slider" />
         </div>
         <!-- Opacity -->
         <div class="tool-group tool-group-wide">
