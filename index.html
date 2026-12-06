@@ -72,11 +72,6 @@
           <label class="tool-label" for="brush-opacity">Opacity&nbsp;<span id="brush-opacity-val">100</span>%</label>
           <input type="range" id="brush-opacity" min="1" max="100" value="100" class="slider" />
         </div>
-        <!-- Texture upload vào paint canvas -->
-        <div class="tool-group">
-          <label class="btn btn-ghost btn-sm" for="input-texture" title="Tải texture vào paint canvas">📂 Texture</label>
-          <input type="file" id="input-texture" accept="image/png,image/jpeg,image/webp" class="hidden" />
-        </div>
         <!-- UV overlay trên paint canvas -->
         <div class="tool-group">
           <button id="btn-toggle-uv" class="btn btn-ghost btn-sm" title="Hiện UV layout">UV</button>
@@ -91,6 +86,14 @@
         <div class="tool-group">
           <button id="btn-clear" class="btn btn-danger btn-sm" title="Xoá toàn bộ">🗑</button>
         </div>
+      </div>
+
+      <!-- Upload bar — luôn hiện, không cuộn -->
+      <div class="upload-bar">
+        <label class="btn btn-upload" for="input-texture">
+          📂 Tải ảnh lên canvas (PNG / JPG / WebP)
+        </label>
+        <input type="file" id="input-texture" accept="image/png,image/jpeg,image/webp" class="hidden" />
       </div>
 
       <!-- Paint canvas + UV overlay wrapper -->
